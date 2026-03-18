@@ -1,0 +1,207 @@
+{
+  "name": "Discord AI Agent (Mistral + Memory)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "discord-bot",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "bca56e0b-40cb-495b-8eac-6e105db9688a",
+      "name": "Webhook (Discord Bot)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        176,
+        80
+      ],
+      "webhookId": "discord-bot-webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\n\nconst message = body.message || '';\nconst author = body.author || 'Unknown';\nconst channelId = body.channel_id || '';\nconst authorId = body.author_id || '';\n\n// Ignore empty messages\nif (!message || message.trim() === '') {\n  return [];\n}\n\nreturn [{\n  json: {\n    chatInput: message,\n    author: author,\n    channel_id: channelId,\n    author_id: authorId,\n    sessionId: channelId // use channel as memory session\n  }\n}];"
+      },
+      "id": "1abe10ac-5f45-47cc-a9c3-933c5411ab29",
+      "name": "Prepare Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        400,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "agent": "conversationalAgent",
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}",
+        "options": {}
+      },
+      "id": "adf67d44-3134-4236-9b01-256ec7363bff",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        624,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "model": "mistral-large-latest",
+        "options": {
+          "maxTokens": 500,
+          "temperature": 0.7
+        }
+      },
+      "id": "58fc60a6-b176-487b-8add-5a7afda6f34f",
+      "name": "Mistral Cloud Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatMistralCloud",
+      "typeVersion": 1,
+      "position": [
+        528,
+        304
+      ],
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "kgkOj2Uuwa6O1BHQ",
+          "name": "Mistral Cloud account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.sessionId }}",
+        "contextWindowLength": 20
+      },
+      "id": "3edf4f84-c090-4a7f-a87e-f7e1693103e9",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        720,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const agentOutput = $input.first().json.output || 'Sorry, I could not generate a response.';\nconst channelId = $('Prepare Input').first().json.channel_id;\n\nreturn [{\n  json: {\n    output: agentOutput,\n    channel_id: channelId\n  }\n}];"
+      },
+      "id": "6ecabd81-f37f-4b65-940a-46005852dc7c",
+      "name": "Prepare Output",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ output: $json.output, channel_id: $json.channel_id }) }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "id": "15a0880a-65e2-42f7-90d6-b74c9d51ef5e",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1056,
+        80
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook (Discord Bot)": {
+      "main": [
+        [
+          {
+            "node": "Prepare Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Input": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Prepare Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Output": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mistral Cloud Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "dd54784c-b3f3-4afe-8c38-d81af2e96380",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d9698960e48c920d98243198ef2380588d30ca7191002f52310b5d1d9f259946"
+  },
+  "id": "W5ZPqRWVAVDfSUhX",
+  "tags": []
+}
