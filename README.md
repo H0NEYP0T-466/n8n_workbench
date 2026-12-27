@@ -1,3 +1,7 @@
+<h1 align="center">
+  <img src="docs/assets/banner.svg" width="100%" alt="n8n Workbench — Discord messages to AI workflows">
+</h1>
+
 <p align="center">
 
   <!-- Core -->
@@ -23,8 +27,6 @@
   ![Open Source Love](https://img.shields.io/badge/Open%20Source-%E2%9D%A4-red?style=for-the-badge)
 
 </p>
-
-<h1 align="center">n8n Workbench</h1>
 
 <p align="center">
   <em>n8n automation workbench with a Discord bot that forwards messages to n8n webhooks for AI-powered responses. Built with Python, discord.py, and Mistral AI.</em>
@@ -206,4 +208,4 @@ No dev dependencies detected.
 
 ---
 
-<p align="center">Made with ❤ by <a href="https://github.com/H0NEYP0T-466">H0NEYP0T-466</a></p>
+<p align="center">Made with 🩷 by <a href="https://github.com/H0NEYP0T-466">H0NEYP0T-466</a></p>
