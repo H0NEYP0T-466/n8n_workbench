@@ -1,22 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="t d">
-<title id="t">n8n Workbench</title><desc id="d">Two luminous message threads entwine around a sculptural chat bubble.</desc>
-<defs>
-<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#1e142d"/><stop offset="1" stop-color="#090d1e"/></linearGradient>
-<radialGradient id="halo"><stop stop-color="#a746e5" stop-opacity=".46"/><stop offset="1" stop-color="#a746e5" stop-opacity="0"/></radialGradient>
-<linearGradient id="bubble" x2=".6" y2="1"><stop stop-color="#e3d6ff"/><stop offset=".28" stop-color="#a68ce0"/><stop offset=".8" stop-color="#60439c"/><stop offset="1" stop-color="#302453"/></linearGradient>
-<linearGradient id="ribbon" x2="1" y2=".4"><stop stop-color="#d6a9ff"/><stop offset=".46" stop-color="#ff91be"/><stop offset="1" stop-color="#f15c86"/></linearGradient>
-</defs>
-<rect width="1200" height="300" rx="24" fill="url(#bg)"/>
-<ellipse cx="900" cy="150" rx="310" ry="150" fill="url(#halo)"/>
-<g transform="translate(886 153) rotate(-10)">
-<path d="M-196 56C-145 157 173 75 187-18S-144-114-198-22" fill="none" stroke="#5e387b" stroke-width="25" stroke-linecap="round"/>
-<path d="M-196 56C-145 157 173 75 187-18S-144-114-198-22" fill="none" stroke="url(#ribbon)" stroke-width="10" stroke-linecap="round"/>
-<path d="M-93-67H72Q106-67 106-32V39Q106 71 73 71H-16L-59 103V71H-93Q-125 71-125 39V-32Q-125-67-93-67Z" transform="translate(9 8)" fill="#1b1533"/>
-<path d="M-93-67H72Q106-67 106-32V39Q106 71 73 71H-16L-59 103V71H-93Q-125 71-125 39V-32Q-125-67-93-67Z" fill="url(#bubble)" stroke="#e3cdff" stroke-width="2"/>
-<circle cx="-55" cy="0" r="12" fill="#32264e"/><circle cx="-8" cy="0" r="12" fill="#32264e"/><circle cx="39" cy="0" r="12" fill="#32264e"/>
-<path d="M-193-23C-160 39 133 130 186 60" fill="none" stroke="#432e60" stroke-width="24" stroke-linecap="round"/>
-<path d="M-193-23C-160 39 133 130 186 60" fill="none" stroke="url(#ribbon)" stroke-width="10" stroke-linecap="round"/>
-<circle cx="-193" cy="-23" r="12" fill="#ff9abf"/><circle cx="186" cy="60" r="12" fill="#f88cba"/>
-</g>
-<g font-family="Arial, Helvetica, sans-serif"><text x="67" y="153" font-size="80" font-weight="700" letter-spacing="-4" fill="#f8f2ff">n8n Workbench</text><text x="73" y="205" fill="#dbb9ec" font-size="26">Automation for connected conversations.</text></g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img">
+<title>n8n Workbench</title><desc>A Discord message reaches Mistral via an n8n webhook, returning a reply.</desc>
+<path fill="#221e2b" d="M0 0h1200v300H0z"/>
+<g font-family="Arial,sans-serif" fill="white">
+<text x="42" y="147" font-size="71" font-weight="bold" letter-spacing="-3"><tspan fill="#ff8085">n8n</tspan> Workbench</text>
+<text x="47" y="208" font-size="32">Discord bot workflows</text>
+<path stroke="#d0c5e6" stroke-width="5" fill="none" d="M665 132h427v122H665v-75l-14 16m14-16 14 16"/>
+<rect x="608" y="79" width="114" height="101" rx="22" fill="#6366dd"/>
+<rect x="821" y="79" width="114" height="101" rx="22" fill="#c43557"/>
+<rect x="1035" y="79" width="114" height="101" rx="22" fill="#ff972c"/>
+<g text-anchor="middle" font-size="26"><text x="665" y="58">Discord</text><text x="878" y="58">Webhook</text><text x="1092" y="58">Mistral</text></g>
+<path fill="white" d="M633 109h64v36h-42l-16 14v-14h-6z"/>
+<text x="878" y="145" font-size="42" text-anchor="middle">{ }</text>
+<path fill="#211b23" d="M1059 155v-50h15v13h12v12h12v-12h12v-13h15v50h-15v-21h-11v12h-14v-12h-11v21z"/>
+</g></svg>
